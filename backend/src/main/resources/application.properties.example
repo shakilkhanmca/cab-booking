@@ -1,0 +1,43 @@
+spring.application.name=cab-booking-backend
+server.port=8080
+
+# ─── Database (H2 for dev, switch to PostgreSQL in prod) ───────────────────────
+spring.datasource.url=jdbc:h2:mem:cabdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# PostgreSQL (uncomment for production)
+# spring.datasource.url=jdbc:postgresql://localhost:5432/cabdb
+# spring.datasource.username=postgres
+# spring.datasource.password=YOUR_DB_PASSWORD
+# spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+spring.jpa.hibernate.ddl-auto=create-drop
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# ─── JWT ────────────────────────────────────────────────────────────────────────
+# Set the JWT_SECRET environment variable to a secure random string (64+ chars)
+jwt.secret=${JWT_SECRET:ChangeMeToAVeryLongSecureRandomSecretKeyAtLeast64CharsLong}
+jwt.expiration=86400000
+
+# ─── Email (Gmail SMTP – free) ──────────────────────────────────────────────────
+# Set MAIL_USERNAME and MAIL_PASSWORD environment variables before running
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=${MAIL_USERNAME}
+spring.mail.password=${MAIL_PASSWORD}
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.starttls.required=true
+
+# ─── App URL ────────────────────────────────────────────────────────────────────
+app.base-url=http://localhost:8080
+app.frontend-url=http://localhost:5173
+
+# ─── CORS ───────────────────────────────────────────────────────────────────────
+spring.web.cors.allowed-origins=http://localhost:5173
